@@ -1,12 +1,3 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="604" height="760.005" viewBox="0 0 604 760.005" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Ellipse 4" filter="url(#filter0_f_0_10)">
-<ellipse cx="302" cy="380.002" rx="172" ry="250.002" fill="#AEB8C9"/>
-</g>
-<defs>
-<filter id="filter0_f_0_10" x="0" y="0" width="604" height="760.005" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="65" result="effect1_foregroundBlur_0_10"/>
-</filter>
-</defs>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="641.178" height="16" viewBox="0 0 641.178 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Arrow 2" d="M0 8V9.5H633.178V8V6.5H0V8ZM625.178 8C625.178 12.4183 628.759 16 633.178 16C637.596 16 641.178 12.4183 641.178 8C641.178 3.58172 637.596 0 633.178 0C628.759 0 625.178 3.58172 625.178 8Z" fill="black"/>
 </svg>
