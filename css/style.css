@@ -20,3 +20,16 @@
 .project img.artwork.is-zoomed{cursor:zoom-out;transform:translate(var(--zoom-shift-x,0px),var(--zoom-shift-y,0px)) scale(1.8);transform-origin:var(--zoom-x,50%) var(--zoom-y,50%)}
 @media(max-width:600px){.artwork-frame{width:min(100%,440px);align-self:center}.p2 .artwork-frame{order:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow{animation:none!important;transition:none!important;scale:1!important}.project img.artwork,.project-link{transition:none!important}}
+
+/* Keep the original navigation treatment visible across the full page. */
+.site-nav{position:fixed;inset:0 0 auto;display:flex;justify-content:flex-end;gap:clamp(24px,5vw,72px);padding:14px max(4.8vw,calc((100vw - 1440px)/2 + 69px)) 18px 4.8vw;border-bottom:2px solid var(--ink);font-size:clamp(20px,2.5vw,36px);font-weight:500;z-index:20;background:rgba(232,232,226,.96);backdrop-filter:blur(8px)}
+.about,.projects,.contact{scroll-margin-top:105px}
+.hero>.glow,.about>.glow,.contact>.glow{width:38%}
+.about>.glow{width:29%;left:7%}
+.glow{animation-duration:7s}
+.project-copy h3{font-size:clamp(48px,6.4vw,92px)}
+.project-copy p{margin-top:38px;font-weight:300}
+.project-copy p.project-zh{font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(15px,1.665vw,24px);font-weight:300;line-height:1.55;color:#747474;margin-top:24px}
+.journey-art{width:100%;aspect-ratio:408/593;border:1px solid rgba(120,139,167,.35);border-radius:30px;display:grid;place-items:center;color:rgba(120,139,167,.45);font-size:clamp(90px,16vw,220px);font-weight:300;letter-spacing:-.08em}
+@media(max-width:900px){.site-nav{justify-content:space-between;gap:12px;font-size:clamp(14px,3.5vw,24px);padding:8px 6% 12px}.about,.projects,.contact{scroll-margin-top:75px}.hero>.glow{width:55%;right:-12%}.about>.glow{width:65%;left:0}.project-copy h3{font-size:clamp(40px,6vw,70px)}.project-copy p.project-zh{font-size:clamp(14px,1.875vw,16.5px)}}
+@media(max-width:600px){.site-nav{padding-left:7%;padding-right:7%}.hero>.glow{width:76%;right:-28%}.about>.glow{width:69%;left:-5%}.journey-art{width:min(100%,440px);align-self:center}.project-copy p{margin-top:24px}.project-copy p.project-zh{font-size:15px}}

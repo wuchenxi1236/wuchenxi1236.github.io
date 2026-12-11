@@ -2,14 +2,15 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
 let scrollAnimation = null;
-document.querySelectorAll('.hero nav a[href^="#"]').forEach(link => {
+document.querySelectorAll('.site-nav a[href^="#"]').forEach(link => {
   link.addEventListener('click', event => {
     const target = document.querySelector(link.getAttribute('href'));
     if (!target || reduceMotion.matches) return;
     event.preventDefault();
     if (scrollAnimation) cancelAnimationFrame(scrollAnimation);
     const start = scrollY;
-    const distance = target.getBoundingClientRect().top;
+    const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const distance = target.getBoundingClientRect().top - offset;
     const duration = Math.min(1600, Math.max(1050, Math.abs(distance) * .38));
     const began = performance.now();
     function step(now) {
