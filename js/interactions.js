@@ -1,6 +1,24 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
+const siteNav = document.querySelector('.site-nav');
+const hero = document.querySelector('.hero');
+let navProgress = 0;
+let navFrame = null;
+function updateNav() {
+  navFrame = null;
+  const target = Math.max(0, Math.min(1, scrollY / Math.max(hero.offsetHeight, 1)));
+  navProgress = reduceMotion.matches ? target : navProgress + (target - navProgress) * .16;
+  if (Math.abs(target - navProgress) < .001) navProgress = target;
+  siteNav.style.setProperty('--nav-progress', navProgress.toFixed(3));
+  if (navProgress !== target) navFrame = requestAnimationFrame(updateNav);
+}
+function scheduleNav() { if (navFrame === null) navFrame = requestAnimationFrame(updateNav); }
+addEventListener('scroll', scheduleNav, {passive: true});
+addEventListener('resize', scheduleNav);
+reduceMotion.addEventListener('change', scheduleNav);
+scheduleNav();
+
 let scrollAnimation = null;
 document.querySelectorAll('.site-nav a[href^="#"]').forEach(link => {
   link.addEventListener('click', event => {
