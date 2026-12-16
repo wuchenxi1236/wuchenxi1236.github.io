@@ -1,10 +1,199 @@
-:root{--paper:#e8e8e2;--blue:#788ba7}*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Inter,Arial,sans-serif;color:#17202b}.painting-page{min-height:100vh;padding:28px 5vw}.back-link{color:var(--blue);text-decoration:none;font-size:20px}.stack-gallery{position:relative;min-height:calc(100vh - 70px);max-width:1280px;margin:auto}.stack{position:absolute}.stack-cats{width:min(49vw,580px);aspect-ratio:65/45;left:14%;top:13%;transition:transform .5s}.stack-paper{position:absolute;inset:0;padding:12px;background:#f4f6f4;box-shadow:0 16px 30px #35485c2e;overflow:hidden}.stack-paper img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}.paper-one{transform:rotate(-6deg) translate(-2%,3%);z-index:1}.paper-two{transform:rotate(3deg) translate(5%,-4%);z-index:2}.paper-three{transform:rotate(-2deg) translate(-4%,-5%);z-index:3}.paper-four{transform:rotate(7deg) translate(3%,1%);z-index:4}.stack-info{position:absolute;z-index:8;left:8%;bottom:-28%;width:84%;padding:22px 26px;background:#e8e8e2f5;box-shadow:0 10px 24px #35485c26;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}.stack-info h2{font-size:clamp(20px,2.2vw,30px);font-weight:500;margin:0 0 12px}.stack-info p{font-size:clamp(14px,1.35vw,18px);margin:4px 0;color:#46515d}.stack-cats:hover,.stack-cats:focus{transform:rotate(-2deg) translateY(-8px);z-index:20}.stack-cats:hover .stack-info,.stack-cats:focus .stack-info{opacity:1;transform:none}.blank-stack{width:min(35vw,430px);aspect-ratio:65/45;right:10%;bottom:8%;transform:rotate(5deg)}.blank-stack i{position:absolute;inset:0;background:#dce7f2;box-shadow:0 14px 26px #35485c26}.blank-stack i:first-child{transform:rotate(-7deg) translate(-5%,-2%)}.blank-stack i:nth-child(2){transform:rotate(4deg) translate(4%,4%)}.blank-stack i:nth-child(3){transform:rotate(-1deg)}@media(max-width:700px){.painting-page{padding:20px 6vw}.stack-gallery{min-height:900px}.stack-cats{width:82vw;left:5%;top:13%}.stack-info{bottom:-42%;left:2%;width:96%;padding:16px 18px}.blank-stack{width:58vw;right:2%;bottom:9%}}@media(prefers-reduced-motion:reduce){.stack,.stack-info{transition:none}}
-/* Each sheet keeps the source image's own portrait ratio. The stack transforms apply to the paper cards only. */
-.stack-cats{width:min(34vw,420px);height:min(64vw,620px);aspect-ratio:auto}
-.stack-paper{inset:auto;padding:12px;height:auto;overflow:visible}
-.stack-paper img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
-.paper-one{width:100%;aspect-ratio:5205/7547;left:0;top:0}
-.paper-two{width:96%;aspect-ratio:5005/7268;left:5%;top:2%}
-.paper-three{width:93%;aspect-ratio:5009/7163;left:-5%;top:4%}
-.paper-four{width:98%;aspect-ratio:5232/7502;left:3%;top:-1%}
-@media(max-width:700px){.stack-cats{width:58vw;height:112vw}.stack-paper{padding:8px}}
+:root {
+  --paper: #e8e8e2;
+  --blue: #788ba7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: #17202b;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.painting-page {
+  min-height: 100vh;
+  padding: 28px 5vw;
+}
+
+.back-link {
+  color: var(--blue);
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.stack-gallery {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  min-height: calc(100vh - 70px);
+  margin: auto;
+}
+
+.stack {
+  position: absolute;
+}
+
+.stack-cats {
+  top: 13%;
+  left: 14%;
+  width: min(34vw, 420px);
+  height: min(64vw, 620px);
+  transition: transform 0.5s;
+}
+
+.stack-paper {
+  position: absolute;
+  height: auto;
+  padding: 12px;
+  overflow: visible;
+  background: #f4f6f4;
+  box-shadow: 0 16px 30px #35485c2e;
+}
+
+.stack-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Each paper takes its image's natural aspect ratio; widths only set the loose stack. */
+.paper-one {
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+}
+
+.paper-two {
+  top: 2%;
+  left: 5%;
+  z-index: 2;
+  width: 96%;
+}
+
+.paper-three {
+  top: 4%;
+  left: -5%;
+  z-index: 3;
+  width: 93%;
+}
+
+.paper-four {
+  top: -1%;
+  left: 3%;
+  z-index: 4;
+  width: 98%;
+}
+
+.stack-info {
+  position: absolute;
+  z-index: 8;
+  bottom: -28%;
+  left: 8%;
+  width: 84%;
+  padding: 22px 26px;
+  background: #e8e8e2f5;
+  box-shadow: 0 10px 24px #35485c26;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: 0.35s;
+}
+
+.stack-info h2 {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 500;
+}
+
+.stack-info p {
+  margin: 4px 0;
+  color: #46515d;
+  font-size: clamp(14px, 1.35vw, 18px);
+}
+
+.stack-cats:hover,
+.stack-cats:focus {
+  z-index: 20;
+  transform: rotate(-2deg) translateY(-8px);
+}
+
+.stack-cats:hover .stack-info,
+.stack-cats:focus .stack-info {
+  opacity: 1;
+  transform: none;
+}
+
+.blank-stack {
+  right: 10%;
+  bottom: 8%;
+  width: min(35vw, 430px);
+  aspect-ratio: 65 / 45;
+  transform: rotate(5deg);
+}
+
+.blank-stack i {
+  position: absolute;
+  inset: 0;
+  background: #dce7f2;
+  box-shadow: 0 14px 26px #35485c26;
+}
+
+.blank-stack i:first-child {
+  transform: rotate(-7deg) translate(-5%, -2%);
+}
+
+.blank-stack i:nth-child(2) {
+  transform: rotate(4deg) translate(4%, 4%);
+}
+
+.blank-stack i:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+@media (max-width: 700px) {
+  .painting-page {
+    padding: 20px 6vw;
+  }
+
+  .stack-gallery {
+    min-height: 900px;
+  }
+
+  .stack-cats {
+    top: 13%;
+    left: 5%;
+    width: 58vw;
+    height: 112vw;
+  }
+
+  .stack-paper {
+    padding: 8px;
+  }
+
+  .stack-info {
+    bottom: -42%;
+    left: 2%;
+    width: 96%;
+    padding: 16px 18px;
+  }
+
+  .blank-stack {
+    right: 2%;
+    bottom: 9%;
+    width: 58vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack,
+  .stack-info {
+    transition: none;
+  }
+}
