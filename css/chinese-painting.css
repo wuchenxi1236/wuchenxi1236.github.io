@@ -62,32 +62,32 @@ body {
   object-fit: contain;
 }
 
-/* Each paper takes its image's natural aspect ratio; widths only set the loose stack. */
+/* Paper frames follow each artwork's intrinsic image ratio. */
 .paper-one {
   top: 0;
   left: 0;
-  z-index: 1;
+  z-index: 4;
   width: 100%;
 }
 
 .paper-two {
   top: 2%;
   left: 5%;
-  z-index: 2;
+  z-index: 3;
   width: 96%;
 }
 
 .paper-three {
   top: 4%;
   left: -5%;
-  z-index: 3;
+  z-index: 2;
   width: 93%;
 }
 
 .paper-four {
   top: -1%;
   left: 3%;
-  z-index: 4;
+  z-index: 1;
   width: 98%;
 }
 
@@ -130,33 +130,6 @@ body {
   transform: none;
 }
 
-.blank-stack {
-  right: 10%;
-  bottom: 8%;
-  width: min(35vw, 430px);
-  aspect-ratio: 65 / 45;
-  transform: rotate(5deg);
-}
-
-.blank-stack i {
-  position: absolute;
-  inset: 0;
-  background: #dce7f2;
-  box-shadow: 0 14px 26px #35485c26;
-}
-
-.blank-stack i:first-child {
-  transform: rotate(-7deg) translate(-5%, -2%);
-}
-
-.blank-stack i:nth-child(2) {
-  transform: rotate(4deg) translate(4%, 4%);
-}
-
-.blank-stack i:nth-child(3) {
-  transform: rotate(-1deg);
-}
-
 @media (max-width: 700px) {
   .painting-page {
     padding: 20px 6vw;
@@ -182,12 +155,6 @@ body {
     left: 2%;
     width: 96%;
     padding: 16px 18px;
-  }
-
-  .blank-stack {
-    right: 2%;
-    bottom: 9%;
-    width: 58vw;
   }
 }
 
